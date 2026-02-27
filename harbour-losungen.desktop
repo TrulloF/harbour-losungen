@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-losungen
+Exec=sailfish-qml harbour-losungen
+Name=Losungen
+# translation example:
+# your app name in German locale (de)
+#
+# Remember to comment out the following line, if you do not want to use
+# a different app name in German locale (de).
+Name[de]=Losungen
+
+# added for SailJail
+X-Desktop-File-Install-Version=0.26
+
+[X-Sailjail]
+OrganizationName=org.tplabs
+ApplicationName=Losungen
+Permissions=PublicDir;UserDirs;RemovableMedia

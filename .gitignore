@@ -1,0 +1,17 @@
+# Build artifacts
+Makefile
+*.o
+harbour-losungen
+RPMS/
+documentation.list
+_UL
+
+# Qt Creator
+*.pro.user
+*.pro.user.*
+
+# sfdk build staging
+usr-share/
+
+# Claude Code
+.claude/
