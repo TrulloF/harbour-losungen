@@ -1,12 +1,10 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
-import org.tplabs.losungen 1.0
 
 Page {
     id: settingsPage
     allowedOrientations: Orientation.All
 
-    property DownloadManager downloader
     property int currentYear
 
     SilicaFlickable {
@@ -42,15 +40,15 @@ Page {
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Jahrgang %1 herunterladen").arg(currentYear)
-                enabled: !downloader.busy
-                onClicked: downloader.download(currentYear)
+                enabled: !downloadManager.busy
+                onClicked: downloadManager.download(currentYear)
             }
 
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Jahrgang %1 herunterladen").arg(currentYear + 1)
-                enabled: !downloader.busy
-                onClicked: downloader.download(currentYear + 1)
+                enabled: !downloadManager.busy
+                onClicked: downloadManager.download(currentYear + 1)
             }
 
             Item { width: parent.width; height: Theme.paddingLarge }
@@ -58,15 +56,15 @@ Page {
             BusyIndicator {
                 anchors.horizontalCenter: parent.horizontalCenter
                 size: BusyIndicatorSize.Medium
-                visible: downloader.busy
-                running: downloader.busy
+                visible: downloadManager.busy
+                running: downloadManager.busy
             }
 
             ProgressBar {
                 width: parent.width
-                visible: downloader.busy
-                value: downloader.progress / 100.0
-                label: downloader.status
+                visible: downloadManager.busy
+                value: downloadManager.progress / 100.0
+                label: downloadManager.status
             }
 
             Label {
@@ -75,8 +73,8 @@ Page {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.secondaryColor
-                visible: !downloader.busy && downloader.status !== ""
-                text: downloader.status
+                visible: !downloadManager.busy && downloadManager.status !== ""
+                text: downloadManager.status
             }
 
             Item { width: parent.width; height: Theme.paddingLarge }

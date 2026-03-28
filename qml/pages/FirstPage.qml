@@ -3,7 +3,6 @@ import Sailfish.Silica 1.0
 import QtQuick.XmlListModel 2.0
 import Sailfish.Pickers 1.0
 import QtQuick.LocalStorage 2.0
-import org.tplabs.losungen 1.0
 
 
 
@@ -100,8 +99,8 @@ Page {
         id: datePickerComponent
         DatePickerDialog {}
     }
-    DownloadManager {
-        id: downloadManager
+    Connections {
+        target: downloadManager
         onFinished: {
             page.selectedFile = xmlFilePath
             storageItem.set("infoFilepath", xmlFilePath)
@@ -139,7 +138,6 @@ Page {
             MenuItem {
                 text: qsTr("Einstellungen")
                 onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml"), {
-                    downloader: downloadManager,
                     currentYear: nowIsTimeYear
                 })
             }

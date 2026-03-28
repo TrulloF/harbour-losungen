@@ -1,14 +1,20 @@
-#include <sailfishapp.h>
+#ifdef QT_QML_DEBUG
 #include <QtQuick>
+#endif
+
+#include <sailfishapp.h>
+#include <QQuickView>
+#include <QQmlContext>
 #include "downloadmanager.h"
 
-int main(int argc, char *argv[])
+Q_DECL_EXPORT int main(int argc, char *argv[])
 {
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
-
-    qmlRegisterType<DownloadManager>("org.tplabs.losungen", 1, 0, "DownloadManager");
-
     QScopedPointer<QQuickView> view(SailfishApp::createView());
+
+    DownloadManager *dm = new DownloadManager(app.data());
+    view->rootContext()->setContextProperty("downloadManager", dm);
+
     view->setSource(SailfishApp::pathToMainQml());
     view->show();
     return app->exec();
