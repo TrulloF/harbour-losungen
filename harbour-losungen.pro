@@ -2,13 +2,19 @@ TARGET = harbour-losungen
 
 CONFIG += sailfishapp
 
-SOURCES += src/harbour-losungen.cpp
+QT += network
+
+SOURCES += src/harbour-losungen.cpp \
+    src/downloadmanager.cpp
+
+HEADERS += src/downloadmanager.h
 
 DISTFILES += qml/harbour-losungen.qml \
     qml/cover/CoverPage.qml \
     qml/cover/harbour-losungen.svg \
     qml/pages/FirstPage.qml \
     qml/pages/SecondPage.qml \
+    qml/pages/SettingsPage.qml \
     rpm/harbour-losungen.changes.in \
     rpm/harbour-losungen.spec \
     rpm/harbour-losungen.yaml \

@@ -4,12 +4,11 @@ Version:    1.0
 Release:    1
 Group:      Qt/Qt
 License:    GPLv3
-URL:        https://github.com/nicokruithof/harbour-losungen
-BuildArch:  noarch
+URL:        https://github.com/TrulloF/harbour-losungen
 
 Requires:   sailfishsilica-qt5 >= 0.10.9
-Requires:   libsailfishapp-launcher
 Requires:   sailfish-components-pickers-qt5
+Requires:   unzip
 
 BuildRequires:  desktop-file-utils
 
@@ -22,10 +21,14 @@ and New Testament (Lehrtext) passages.
 # Nothing to unpack - we build directly from the source tree
 
 %build
-# Pure QML app - nothing to compile
+# Compilation is handled by sfdk/qmake before rpmbuild runs
 
 %install
 rm -rf %{buildroot}
+
+# Binary
+mkdir -p %{buildroot}%{_bindir}
+install -m 755 harbour-losungen %{buildroot}%{_bindir}/
 
 # QML files
 mkdir -p %{buildroot}%{_datadir}/%{name}/qml/cover
@@ -35,6 +38,7 @@ install -m 644 -p qml/cover/CoverPage.qml %{buildroot}%{_datadir}/%{name}/qml/co
 install -m 644 -p qml/cover/%{name}.svg %{buildroot}%{_datadir}/%{name}/qml/cover/
 install -m 644 -p qml/pages/FirstPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
 install -m 644 -p qml/pages/SecondPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
+install -m 644 -p qml/pages/SettingsPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
 
 # Translations
 mkdir -p %{buildroot}%{_datadir}/%{name}/translations
@@ -57,6 +61,7 @@ done
 
 %files
 %defattr(-,root,root,-)
+%{_bindir}/%{name}
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png

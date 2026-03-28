@@ -3,6 +3,7 @@ import Sailfish.Silica 1.0
 import QtQuick.XmlListModel 2.0
 import Sailfish.Pickers 1.0
 import QtQuick.LocalStorage 2.0
+import org.tplabs.losungen 1.0
 
 
 
@@ -99,6 +100,14 @@ Page {
         id: datePickerComponent
         DatePickerDialog {}
     }
+    DownloadManager {
+        id: downloadManager
+        onFinished: {
+            page.selectedFile = xmlFilePath
+            storageItem.set("infoFilepath", xmlFilePath)
+        }
+    }
+
     Timer {
         id: idDelayTimer
         interval: 2500
@@ -126,6 +135,13 @@ Page {
             MenuItem {
                 text: qsTr("Info")
                 onClicked: pageStack.push(Qt.resolvedUrl("SecondPage.qml"))
+            }
+            MenuItem {
+                text: qsTr("Einstellungen")
+                onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml"), {
+                    downloader: downloadManager,
+                    currentYear: nowIsTimeYear
+                })
             }
             MenuItem {
                 text: qsTr("Losungsdatei")

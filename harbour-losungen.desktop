@@ -2,7 +2,7 @@
 Type=Application
 X-Nemo-Application-Type=silica-qt5
 Icon=harbour-losungen
-Exec=sailfish-qml harbour-losungen
+Exec=harbour-losungen
 Name=Losungen
 # translation example:
 # your app name in German locale (de)
