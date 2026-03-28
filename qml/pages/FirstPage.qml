@@ -22,6 +22,11 @@ Page {
     property string setDate : "none"
     property string downloadStatus : ""
     property bool downloadError : false
+    // Proxy properties so the SilicaListView header can reach downloadManager
+    // (ListView header runs in an isolated context where named ids are not in scope)
+    property bool dmBusy: downloadManager.busy
+    property int dmProgress: downloadManager.progress
+    property string dmStatus: downloadManager.status
 
 
     Component.onCompleted: {
@@ -170,20 +175,20 @@ Page {
 
             ProgressBar {
                 width: parent.width
-                visible: downloadManager.busy
-                height: downloadManager.busy ? implicitHeight : 0
-                value: downloadManager.progress / 100.0
-                label: downloadManager.status
+                visible: page.dmBusy
+                height: page.dmBusy ? implicitHeight : 0
+                value: page.dmProgress / 100.0
+                label: page.dmStatus
             }
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeSmall
-                color: downloadError ? Theme.errorColor : Theme.secondaryColor
-                visible: !downloadManager.busy && downloadStatus !== ""
+                color: page.downloadError ? Theme.errorColor : Theme.secondaryColor
+                visible: !page.dmBusy && page.downloadStatus !== ""
                 height: visible ? implicitHeight : 0
-                text: downloadStatus
+                text: page.downloadStatus
             }
         }
 

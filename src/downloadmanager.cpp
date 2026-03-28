@@ -21,8 +21,9 @@ void DownloadManager::download(int year)
         return;
 
     m_year = year;
-    m_zipPath = QStandardPaths::writableLocation(QStandardPaths::TempLocation)
-                + QString("/Losung_%1_XML.zip").arg(year);
+    QString dataDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    QDir().mkpath(dataDir);
+    m_zipPath = dataDir + QString("/Losung_%1_XML.zip").arg(year);
 
     m_file = new QFile(m_zipPath);
     if (!m_file->open(QIODevice::WriteOnly)) {
