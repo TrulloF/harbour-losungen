@@ -171,6 +171,7 @@ Page {
             ProgressBar {
                 width: parent.width
                 visible: downloadManager.busy
+                height: downloadManager.busy ? implicitHeight : 0
                 value: downloadManager.progress / 100.0
                 label: downloadManager.status
             }
@@ -181,6 +182,7 @@ Page {
                 font.pixelSize: Theme.fontSizeSmall
                 color: downloadError ? Theme.errorColor : Theme.secondaryColor
                 visible: !downloadManager.busy && downloadStatus !== ""
+                height: visible ? implicitHeight : 0
                 text: downloadStatus
             }
         }

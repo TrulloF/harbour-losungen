@@ -17,4 +17,4 @@ X-Desktop-File-Install-Version=0.26
 [X-Sailjail]
 OrganizationName=org.tplabs
 ApplicationName=Losungen
-Permissions=PublicDir;UserDirs;RemovableMedia
+Permissions=PublicDir;UserDirs;RemovableMedia;Internet

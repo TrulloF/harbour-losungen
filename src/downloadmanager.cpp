@@ -114,7 +114,7 @@ void DownloadManager::extractZip(const QString &zipPath, int year)
 
     QProcess process;
     // -o overwrite, -j junk paths (extract flat), *.xml only
-    process.start("unzip", {"-o", "-j", zipPath, "*.xml", "-d", destDir});
+    process.start("/usr/bin/unzip", {"-o", "-j", zipPath, "*.xml", "-d", destDir});
 
     if (!process.waitForFinished(30000)) {
         process.kill();
