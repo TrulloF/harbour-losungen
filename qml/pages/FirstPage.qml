@@ -1,7 +1,6 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import QtQuick.XmlListModel 2.0
-import Sailfish.Pickers 1.0
 import QtQuick.LocalStorage 2.0
 
 
@@ -85,17 +84,6 @@ Page {
         }
     }
     Component {
-       id: filePickerPage
-       FilePickerPage {
-           title: qsTr("XML Datei wählen")
-           nameFilters: [ '*.xml' ]
-           onSelectedContentPropertiesChanged: {
-               page.selectedFile = selectedContentProperties.filePath
-               storageItem.set("infoFilepath", selectedContentProperties.filePath)
-           }
-       }
-    }
-    Component {
         id: datePickerComponent
         DatePickerDialog {}
     }
@@ -136,14 +124,14 @@ Page {
                 onClicked: pageStack.push(Qt.resolvedUrl("SecondPage.qml"))
             }
             MenuItem {
-                text: qsTr("Einstellungen")
-                onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml"), {
-                    currentYear: nowIsTimeYear
-                })
-            }
-            MenuItem {
                 text: qsTr("Losungsdatei")
-                onClicked: pageStack.push(filePickerPage)
+                onClicked: pageStack.push(Qt.resolvedUrl("LosungsdateiPage.qml"), {
+                    currentYear: nowIsTimeYear,
+                    onFileChosen: function(path) {
+                        page.selectedFile = path
+                        storageItem.set("infoFilepath", path)
+                    }
+                })
             }
         }
 

@@ -1,11 +1,40 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
+import Sailfish.Pickers 1.0
 
 Page {
-    id: settingsPage
+    id: losungsdateiPage
     allowedOrientations: Orientation.All
 
     property int currentYear
+    property var onFileChosen: null
+
+    Component {
+        id: filePickerPage
+        FilePickerPage {
+            title: qsTr("XML Datei wählen")
+            nameFilters: [ '*.xml' ]
+            onSelectedContentPropertiesChanged: {
+                if (onFileChosen)
+                    onFileChosen(selectedContentProperties.filePath)
+                pageStack.pop()
+            }
+        }
+    }
+
+    Connections {
+        target: downloadManager
+        onFinished: {
+            if (onFileChosen)
+                onFileChosen(xmlFilePath)
+            idStatusLabel.color = Theme.primaryColor
+            idStatusLabel.text = qsTr("Gespeichert: ") + xmlFilePath
+        }
+        onDownloadError: {
+            idStatusLabel.color = Theme.errorColor
+            idStatusLabel.text = qsTr("Fehler: ") + message
+        }
+    }
 
     SilicaFlickable {
         anchors.fill: parent
@@ -19,11 +48,11 @@ Page {
             spacing: Theme.paddingSmall
 
             PageHeader {
-                title: qsTr("Einstellungen")
+                title: qsTr("Losungsdatei")
             }
 
             SectionHeader {
-                text: qsTr("Losungsdatei herunterladen")
+                text: qsTr("Herunterladen")
             }
 
             Label {
@@ -32,26 +61,26 @@ Page {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.secondaryColor
-                text: qsTr("Die Losungsdatei wird von losungen.de heruntergeladen und im Download-Ordner gespeichert. Nach dem Download wird sie automatisch geladen.")
+                text: qsTr("Lädt die Losungsdatei direkt von losungen.de herunter und wählt sie automatisch aus.")
             }
 
-            Item { width: parent.width; height: Theme.paddingMedium }
+            Item { width: parent.width; height: Theme.paddingSmall }
 
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: qsTr("Jahrgang %1 herunterladen").arg(currentYear)
+                text: qsTr("Jahrgang %1").arg(currentYear)
                 enabled: !downloadManager.busy
                 onClicked: downloadManager.download(currentYear)
             }
 
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: qsTr("Jahrgang %1 herunterladen").arg(currentYear + 1)
+                text: qsTr("Jahrgang %1").arg(currentYear + 1)
                 enabled: !downloadManager.busy
                 onClicked: downloadManager.download(currentYear + 1)
             }
 
-            Item { width: parent.width; height: Theme.paddingLarge }
+            Item { width: parent.width; height: Theme.paddingMedium }
 
             BusyIndicator {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -68,13 +97,24 @@ Page {
             }
 
             Label {
+                id: idStatusLabel
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeSmall
-                color: Theme.secondaryColor
-                visible: !downloadManager.busy && downloadManager.status !== ""
-                text: downloadManager.status
+                visible: !downloadManager.busy && text !== ""
+            }
+
+            Item { width: parent.width; height: Theme.paddingLarge }
+
+            SectionHeader {
+                text: qsTr("Manuell auswählen")
+            }
+
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: qsTr("Datei wählen")
+                onClicked: pageStack.push(filePickerPage)
             }
 
             Item { width: parent.width; height: Theme.paddingLarge }

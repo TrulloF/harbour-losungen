@@ -38,7 +38,7 @@ install -m 644 -p qml/cover/CoverPage.qml %{buildroot}%{_datadir}/%{name}/qml/co
 install -m 644 -p qml/cover/%{name}.svg %{buildroot}%{_datadir}/%{name}/qml/cover/
 install -m 644 -p qml/pages/FirstPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
 install -m 644 -p qml/pages/SecondPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
-install -m 644 -p qml/pages/SettingsPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
+install -m 644 -p qml/pages/LosungsdateiPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
 
 # Translations
 mkdir -p %{buildroot}%{_datadir}/%{name}/translations
