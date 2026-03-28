@@ -14,7 +14,6 @@ DISTFILES += qml/harbour-losungen.qml \
     qml/cover/harbour-losungen.svg \
     qml/pages/FirstPage.qml \
     qml/pages/SecondPage.qml \
-    qml/pages/LosungsdateiPage.qml \
     rpm/harbour-losungen.changes.in \
     rpm/harbour-losungen.spec \
     rpm/harbour-losungen.yaml \

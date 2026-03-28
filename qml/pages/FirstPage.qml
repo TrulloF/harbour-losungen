@@ -1,6 +1,7 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import QtQuick.XmlListModel 2.0
+import Sailfish.Pickers 1.0
 import QtQuick.LocalStorage 2.0
 
 
@@ -19,6 +20,8 @@ Page {
     property bool clipboardLosung : false
     property bool clipboardLehrtext : false
     property string setDate : "none"
+    property string downloadStatus : ""
+    property bool downloadError : false
 
 
     Component.onCompleted: {
@@ -84,6 +87,17 @@ Page {
         }
     }
     Component {
+       id: filePickerPage
+       FilePickerPage {
+           title: qsTr("XML Datei wählen")
+           nameFilters: [ '*.xml' ]
+           onSelectedContentPropertiesChanged: {
+               page.selectedFile = selectedContentProperties.filePath
+               storageItem.set("infoFilepath", selectedContentProperties.filePath)
+           }
+       }
+    }
+    Component {
         id: datePickerComponent
         DatePickerDialog {}
     }
@@ -92,6 +106,12 @@ Page {
         onFinished: {
             page.selectedFile = xmlFilePath
             storageItem.set("infoFilepath", xmlFilePath)
+            downloadError = false
+            downloadStatus = qsTr("Gespeichert: ") + xmlFilePath
+        }
+        onDownloadError: {
+            downloadError = true
+            downloadStatus = qsTr("Fehler: ") + message
         }
     }
 
@@ -125,13 +145,43 @@ Page {
             }
             MenuItem {
                 text: qsTr("Losungsdatei")
-                onClicked: pageStack.push(Qt.resolvedUrl("LosungsdateiPage.qml"), {
-                    currentYear: nowIsTimeYear,
-                    onFileChosen: function(path) {
-                        page.selectedFile = path
-                        storageItem.set("infoFilepath", path)
-                    }
-                })
+                onClicked: pageStack.push(filePickerPage)
+            }
+            MenuItem {
+                text: qsTr("Jahrgang %1 laden").arg(nowIsTimeYear)
+                enabled: !downloadManager.busy
+                onClicked: {
+                    downloadStatus = ""
+                    downloadManager.download(nowIsTimeYear)
+                }
+            }
+            MenuItem {
+                text: qsTr("Jahrgang %1 laden").arg(nowIsTimeYear + 1)
+                enabled: !downloadManager.busy
+                onClicked: {
+                    downloadStatus = ""
+                    downloadManager.download(nowIsTimeYear + 1)
+                }
+            }
+        }
+
+        header: Column {
+            width: parent.width
+
+            ProgressBar {
+                width: parent.width
+                visible: downloadManager.busy
+                value: downloadManager.progress / 100.0
+                label: downloadManager.status
+            }
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: downloadError ? Theme.errorColor : Theme.secondaryColor
+                visible: !downloadManager.busy && downloadStatus !== ""
+                text: downloadStatus
             }
         }
 
