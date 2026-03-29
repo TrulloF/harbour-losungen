@@ -2,7 +2,7 @@
 #include <QNetworkRequest>
 #include <QStandardPaths>
 #include <QDir>
-#include <QProcess>
+#include <QtGui/private/qzipreader_p.h>
 
 DownloadManager::DownloadManager(QObject *parent)
     : QObject(parent)
@@ -39,8 +39,7 @@ void DownloadManager::download(int year)
 
     QUrl url(QString("https://www.losungen.de/fileadmin/media-losungen/download/Losung_%1_XML.zip").arg(year));
     QNetworkRequest request(url);
-    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
-                         QNetworkRequest::NoLessSafeRedirectPolicy);
+    request.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
 
     m_reply = m_manager->get(request);
     connect(m_reply, &QNetworkReply::downloadProgress, this, &DownloadManager::onDownloadProgress);
@@ -84,7 +83,12 @@ void DownloadManager::onFinished()
     m_reply->deleteLater();
 
     if (m_reply->error() != QNetworkReply::NoError) {
-        QString errMsg = m_reply->errorString();
+        QString errMsg;
+        if (m_reply->error() == QNetworkReply::ContentNotFoundError) {
+            errMsg = tr("Jahresdatei %1 noch nicht verfügbar.").arg(m_year);
+        } else {
+            errMsg = m_reply->errorString();
+        }
         m_reply = nullptr;
         if (m_file) {
             m_file->close();
@@ -104,47 +108,48 @@ void DownloadManager::onFinished()
     m_file = nullptr;
 
     setStatus(tr("Entpacken..."));
-    extractZip(m_zipPath, m_year);
+    extractZip(m_zipPath);
 }
 
-void DownloadManager::extractZip(const QString &zipPath, int year)
+void DownloadManager::extractZip(const QString &zipPath)
 {
-    QString destDir = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation)
-                      + QString("/losungen/%1").arg(year);
+    QString destDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     QDir().mkpath(destDir);
 
-    QProcess process;
-    // -o overwrite, -j junk paths (extract flat), *.xml only
-    process.start("/usr/bin/unzip", {"-o", "-j", zipPath, "*.xml", "-d", destDir});
-
-    if (!process.waitForFinished(30000)) {
-        process.kill();
+    QZipReader zip(zipPath);
+    if (!zip.isReadable()) {
         QFile::remove(zipPath);
-        setStatus(tr("Entpacken fehlgeschlagen (Timeout)."));
-        setBusy(false);
-        emit downloadError(tr("Extraction timed out"));
-        return;
-    }
-
-    QFile::remove(zipPath);
-
-    if (process.exitCode() != 0 && process.exitCode() != 1) {
-        // unzip exit code 1 = warnings but OK; >1 = real error
         setStatus(tr("Entpacken fehlgeschlagen."));
         setBusy(false);
-        emit downloadError(tr("unzip exited with code %1").arg(process.exitCode()));
+        emit downloadError(tr("ZIP-Datei konnte nicht geöffnet werden."));
         return;
     }
 
-    QStringList xmlFiles = QDir(destDir).entryList({"*.xml"}, QDir::Files);
-    if (xmlFiles.isEmpty()) {
+    QString xmlPath;
+    const auto entries = zip.fileInfoList();
+    for (const QZipReader::FileInfo &fi : entries) {
+        if (fi.filePath.endsWith(".xml", Qt::CaseInsensitive)) {
+            QByteArray data = zip.fileData(fi.filePath);
+            QString outPath = destDir + "/" + QFileInfo(fi.filePath).fileName();
+            QFile out(outPath);
+            if (out.open(QIODevice::WriteOnly)) {
+                out.write(data);
+                out.close();
+                xmlPath = outPath;
+                break;
+            }
+        }
+    }
+    zip.close();
+    QFile::remove(zipPath);
+
+    if (xmlPath.isEmpty()) {
         setStatus(tr("Keine XML-Datei gefunden."));
         setBusy(false);
-        emit downloadError(tr("No XML file found after extraction"));
+        emit downloadError(tr("Keine XML-Datei nach dem Entpacken gefunden."));
         return;
     }
 
-    QString xmlPath = destDir + "/" + xmlFiles.first();
     setProgress(100);
     setStatus(tr("Gespeichert: ") + xmlPath);
     setBusy(false);

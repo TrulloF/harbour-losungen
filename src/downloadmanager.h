@@ -37,7 +37,7 @@ private slots:
     void onFinished();
 
 private:
-    void extractZip(const QString &zipPath, int year);
+    void extractZip(const QString &zipPath);
     void setBusy(bool busy);
     void setProgress(int progress);
     void setStatus(const QString &status);

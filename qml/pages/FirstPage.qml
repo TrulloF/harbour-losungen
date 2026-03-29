@@ -112,11 +112,24 @@ Page {
             page.selectedFile = xmlFilePath
             storageItem.set("infoFilepath", xmlFilePath)
             downloadError = false
-            downloadStatus = qsTr("Gespeichert: ") + xmlFilePath
+            downloadStatus = qsTr("Gespeichert: ") + xmlFilePath.split("/").pop()
+            idStatusTimer.restart()
         }
         onDownloadError: {
             downloadError = true
             downloadStatus = qsTr("Fehler: ") + message
+            idStatusTimer.restart()
+        }
+    }
+
+    Timer {
+        id: idStatusTimer
+        interval: 10000
+        running: false
+        repeat: false
+        onTriggered: {
+            downloadStatus = ""
+            downloadError = false
         }
     }
 
