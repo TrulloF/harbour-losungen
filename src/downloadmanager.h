@@ -5,6 +5,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QFile>
+#include <QSslConfiguration>
 
 class DownloadManager : public QObject
 {
@@ -43,6 +44,7 @@ private:
     void setStatus(const QString &status);
 
     QNetworkAccessManager *m_manager;
+    QSslConfiguration m_sslConfig;
     QNetworkReply *m_reply = nullptr;
     QFile *m_file = nullptr;
     bool m_busy = false;

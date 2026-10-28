@@ -1,5 +1,7 @@
 #include "downloadmanager.h"
 #include <QNetworkRequest>
+#include <QSslCertificate>
+#include <QSslSocket>
 #include <QStandardPaths>
 #include <QDir>
 #include <QtGui/private/qzipreader_p.h>
@@ -8,6 +10,11 @@ DownloadManager::DownloadManager(QObject *parent)
     : QObject(parent)
     , m_manager(new QNetworkAccessManager(this))
 {
+    // losungen.de omits its intermediate certificate; add the bundled
+    // Let's Encrypt intermediates so the chain reaches the system root.
+    m_sslConfig = QSslConfiguration::defaultConfiguration();
+    m_sslConfig.setCaCertificates(QSslSocket::systemCaCertificates()
+        + QSslCertificate::fromPath(":/certs/letsencrypt-intermediates.pem"));
 }
 
 DownloadManager::~DownloadManager()
@@ -40,6 +47,7 @@ void DownloadManager::download(int year)
     QUrl url(QString("https://www.losungen.de/fileadmin/media-losungen/download/Losung_%1_XML.zip").arg(year));
     QNetworkRequest request(url);
     request.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
+    request.setSslConfiguration(m_sslConfig);
 
     m_reply = m_manager->get(request);
     connect(m_reply, &QNetworkReply::downloadProgress, this, &DownloadManager::onDownloadProgress);

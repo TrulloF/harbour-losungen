@@ -11,6 +11,8 @@ SOURCES += src/harbour-losungen.cpp \
 
 HEADERS += src/downloadmanager.h
 
+RESOURCES += src/certs.qrc
+
 DISTFILES += qml/harbour-losungen.qml \
     qml/cover/CoverPage.qml \
     qml/cover/harbour-losungen.svg \
