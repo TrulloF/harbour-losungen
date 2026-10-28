@@ -1,6 +1,8 @@
 # Build artifacts
 Makefile
 *.o
+moc_*.cpp
+qrc_*.cpp
 harbour-losungen
 RPMS/
 documentation.list
