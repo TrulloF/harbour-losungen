@@ -15,6 +15,6 @@ Name[de]=Losungen
 X-Desktop-File-Install-Version=0.26
 
 [X-Sailjail]
-OrganizationName=org.tplabs
+OrganizationName=io.github.trullof
 ApplicationName=Losungen
 Permissions=PublicDir;UserDirs;RemovableMedia;Internet
