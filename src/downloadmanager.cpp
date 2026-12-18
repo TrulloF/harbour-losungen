@@ -2,7 +2,9 @@
 #include <QNetworkRequest>
 #include <QSslCertificate>
 #include <QSslSocket>
+#include <QSaveFile>
 #include <QStandardPaths>
+#include <QXmlStreamReader>
 #include <QDir>
 #include <QtGui/private/qzipreader_p.h>
 
@@ -58,9 +60,12 @@ void DownloadManager::download(int year)
 void DownloadManager::cancel()
 {
     if (m_reply) {
-        m_reply->abort();
-        m_reply->deleteLater();
+        // abort() emits finished() at once: onFinished() must not run then
+        QNetworkReply *reply = m_reply;
         m_reply = nullptr;
+        reply->disconnect(this);
+        reply->abort();
+        reply->deleteLater();
     }
     if (m_file) {
         m_file->close();
@@ -82,12 +87,14 @@ void DownloadManager::onDownloadProgress(qint64 received, qint64 total)
 
 void DownloadManager::onReadyRead()
 {
-    if (m_file)
+    if (m_file && m_reply)
         m_file->write(m_reply->readAll());
 }
 
 void DownloadManager::onFinished()
 {
+    if (!m_reply)
+        return;
     m_reply->deleteLater();
 
     if (m_reply->error() != QNetworkReply::NoError) {
@@ -110,10 +117,20 @@ void DownloadManager::onFinished()
         return;
     }
 
+    m_file->write(m_reply->readAll());
     m_reply = nullptr;
+    const bool written = m_file->flush() && m_file->error() == QFile::NoError;
+    const QString writeError = m_file->errorString();
     m_file->close();
     delete m_file;
     m_file = nullptr;
+    if (!written) {
+        QFile::remove(m_zipPath);
+        setStatus(tr("Fehler: ") + writeError);
+        setBusy(false);
+        emit downloadError(writeError);
+        return;
+    }
 
     setStatus(tr("Entpacken..."));
     extractZip(m_zipPath);
@@ -137,12 +154,16 @@ void DownloadManager::extractZip(const QString &zipPath)
     const auto entries = zip.fileInfoList();
     for (const QZipReader::FileInfo &fi : entries) {
         if (fi.filePath.endsWith(".xml", Qt::CaseInsensitive)) {
-            QByteArray data = zip.fileData(fi.filePath);
-            QString outPath = destDir + "/" + QFileInfo(fi.filePath).fileName();
-            QFile out(outPath);
-            if (out.open(QIODevice::WriteOnly)) {
-                out.write(data);
-                out.close();
+            const QByteArray data = zip.fileData(fi.filePath);
+            // An older file of this year stays unless the new one is complete
+            QXmlStreamReader xml(data);
+            while (!xml.atEnd())
+                xml.readNext();
+            if (data.isEmpty() || xml.hasError())
+                continue;
+            const QString outPath = destDir + "/" + QFileInfo(fi.filePath).fileName();
+            QSaveFile out(outPath);
+            if (out.open(QIODevice::WriteOnly) && out.write(data) == data.size() && out.commit()) {
                 xmlPath = outPath;
                 break;
             }
