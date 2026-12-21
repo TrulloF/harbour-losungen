@@ -2,6 +2,53 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en">
 <context>
+    <name>DownloadManager</name>
+    <message>
+        <source>Temporäre Datei konnte nicht erstellt werden.</source>
+        <translation>Could not create temporary file.</translation>
+    </message>
+    <message>
+        <source>Herunterladen...</source>
+        <translation>Downloading...</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>Cancelled.</translation>
+    </message>
+    <message>
+        <source>Fehler: </source>
+        <translation>Error: </translation>
+    </message>
+    <message>
+        <source>Entpacken...</source>
+        <translation>Extracting...</translation>
+    </message>
+    <message>
+        <source>Entpacken fehlgeschlagen.</source>
+        <translation>Extraction failed.</translation>
+    </message>
+    <message>
+        <source>ZIP-Datei konnte nicht geöffnet werden.</source>
+        <translation>Could not open ZIP file.</translation>
+    </message>
+    <message>
+        <source>Keine XML-Datei gefunden.</source>
+        <translation>No XML file found.</translation>
+    </message>
+    <message>
+        <source>Keine XML-Datei nach dem Entpacken gefunden.</source>
+        <translation>No XML file found after extraction.</translation>
+    </message>
+    <message>
+        <source>Gespeichert: </source>
+        <translation>Saved: </translation>
+    </message>
+    <message>
+        <source>Jahresdatei %1 noch nicht verfügbar.</source>
+        <translation>Year %1 file not available yet.</translation>
+    </message>
+</context>
+<context>
     <name>FirstPage</name>
     <message>
         <source>XML Datei wählen</source>
@@ -48,10 +95,6 @@
         <translation>. </translation>
     </message>
     <message>
-        <source>Bitte die passende Jahresdatei herunterladen und auswählen. </source>
-        <translation>Please download and select the correct year file. </translation>
-    </message>
-    <message>
         <source>LOSUNG</source>
         <translation>LOSUNG</translation>
     </message>
@@ -62,6 +105,10 @@
     <message>
         <source>LEHRTEXT</source>
         <translation>LEHRTEXT</translation>
+    </message>
+    <message>
+        <source>Heute</source>
+        <translation>Today</translation>
     </message>
 </context>
 <context>
@@ -88,7 +135,7 @@
     </message>
     <message>
         <source>Obwohl Gottes Wort keinerlei Genehmigung bedarf, verbleibt das Copyright der Losungen bei: </source>
-        <translation>While God's Word needs no permission, the copyright of the Losungen remains with: </translation>
+        <translation>While God&apos;s Word needs no permission, the copyright of the Losungen remains with: </translation>
     </message>
     <message>
         <source>Diese App hingegen steht unter der freien GPL v3 Lizenz. Für Rückfragen, Dank oder Vorschläge kannst Du dich an folgende Adresse wenden: </source>
@@ -101,53 +148,6 @@
     <message>
         <source>tp.labs@protonmail.com</source>
         <translation>tp.labs@protonmail.com</translation>
-    </message>
-</context>
-<context>
-    <name>DownloadManager</name>
-    <message>
-        <source>Temporäre Datei konnte nicht erstellt werden.</source>
-        <translation>Could not create temporary file.</translation>
-    </message>
-    <message>
-        <source>Herunterladen...</source>
-        <translation>Downloading...</translation>
-    </message>
-    <message>
-        <source>Abgebrochen.</source>
-        <translation>Cancelled.</translation>
-    </message>
-    <message>
-        <source>Fehler: </source>
-        <translation>Error: </translation>
-    </message>
-    <message>
-        <source>Entpacken...</source>
-        <translation>Extracting...</translation>
-    </message>
-    <message>
-        <source>Entpacken fehlgeschlagen.</source>
-        <translation>Extraction failed.</translation>
-    </message>
-    <message>
-        <source>ZIP-Datei konnte nicht geöffnet werden.</source>
-        <translation>Could not open ZIP file.</translation>
-    </message>
-    <message>
-        <source>Keine XML-Datei gefunden.</source>
-        <translation>No XML file found.</translation>
-    </message>
-    <message>
-        <source>Keine XML-Datei nach dem Entpacken gefunden.</source>
-        <translation>No XML file found after extraction.</translation>
-    </message>
-    <message>
-        <source>Gespeichert: </source>
-        <translation>Saved: </translation>
-    </message>
-    <message>
-        <source>Jahresdatei %1 noch nicht verfügbar.</source>
-        <translation>Year %1 file not available yet.</translation>
     </message>
 </context>
 </TS>

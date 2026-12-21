@@ -20,14 +20,22 @@ Page {
     property bool clipboardLosung : false
     property bool clipboardLehrtext : false
     property string setDate : "none"
+    property bool isToday : true
     property string downloadStatus : ""
     property bool downloadError : false
+    property int downloadYear : 0
     // Proxy properties so the SilicaListView header can reach downloadManager
     // (ListView header runs in an isolated context where named ids are not in scope)
     property bool dmBusy: downloadManager.busy
     property int dmProgress: downloadManager.progress
     property string dmStatus: downloadManager.status
 
+
+    function loadYear(year) {
+        downloadStatus = ""
+        downloadYear = year
+        downloadManager.download(year)
+    }
 
     Component.onCompleted: {
         selectedFile = storageItem.get("infoFilepath", "none")
@@ -87,7 +95,12 @@ Page {
 
         onStatusChanged: {
             if (status === XmlListModel.Ready) {
+                if (count === 0)
+                    return
                 parsedTimeYear = parseInt(new Date(xmlModelParser_Losungen.get(0).datum).toLocaleDateString(Qt.locale("de_DE"), "yyyy")) // weekday "dddd"
+                // remembered per year, so changing the year finds its file again
+                if (parsedTimeYear > 0)
+                    storageItem.set("file_" + parsedTimeYear, selectedFile)
             }
         }
     }
@@ -109,8 +122,13 @@ Page {
     Connections {
         target: downloadManager
         onFinished: {
-            page.selectedFile = xmlFilePath
-            storageItem.set("infoFilepath", xmlFilePath)
+            if (page.downloadYear > 0)
+                storageItem.set("file_" + page.downloadYear, xmlFilePath)
+            // a file for another year waits until its year is shown
+            if (page.downloadYear === page.nowIsTimeYear || page.selectedFile === "none") {
+                page.selectedFile = xmlFilePath
+                storageItem.set("infoFilepath", xmlFilePath)
+            }
             downloadError = false
             downloadStatus = qsTr("Gespeichert: ") + xmlFilePath.split("/").pop()
             idStatusTimer.restart()
@@ -152,6 +170,17 @@ Page {
             enabled: selectedFile === "none" && xmlModelParser_Losungen.status !== XmlListModel.Loading
             text: qsTr("Losungsdatei festlegen")
             hintText: qsTr("Ziehe die Seite herunter, um eine XML Datei auszuwählen.")
+
+            Button {
+                anchors {
+                    top: parent.bottom
+                    topMargin: Theme.paddingLarge
+                    horizontalCenter: parent.horizontalCenter
+                }
+                enabled: !page.dmBusy
+                text: qsTr("Jahrgang %1 laden").arg(page.nowIsTimeYear)
+                onClicked: page.loadYear(page.nowIsTimeYear)
+            }
         }
         VerticalScrollDecorator {}
         PullDownMenu {
@@ -166,20 +195,17 @@ Page {
                 onClicked: pageStack.push(filePickerPage)
             }
             MenuItem {
-                text: qsTr("Jahrgang %1 laden").arg(nowIsTimeYear)
+                // the year shown, or the next one when that is already loaded
+                readonly property int year: selectedFile !== "none" && parsedTimeYear === nowIsTimeYear
+                                            ? nowIsTimeYear + 1 : nowIsTimeYear
+                text: qsTr("Jahrgang %1 laden").arg(year)
                 enabled: !downloadManager.busy
-                onClicked: {
-                    downloadStatus = ""
-                    downloadManager.download(nowIsTimeYear)
-                }
+                onClicked: page.loadYear(year)
             }
             MenuItem {
-                text: qsTr("Jahrgang %1 laden").arg(nowIsTimeYear + 1)
-                enabled: !downloadManager.busy
-                onClicked: {
-                    downloadStatus = ""
-                    downloadManager.download(nowIsTimeYear + 1)
-                }
+                text: qsTr("Heute")
+                visible: !page.isToday
+                onClicked: whatTimeIsItNowStart("none")
             }
         }
 
@@ -310,7 +336,13 @@ Page {
                 textFormat: Text.RichText
                 text: qsTr("Das gewünschte Datum befindet sich im Jahr ") + nowIsTimeYear + ". "
                       + qsTr("Angezeigt wird allerdings der Text für das Jahr ") + parsedTimeYear + qsTr(". ")
-                      + qsTr("Bitte die passende Jahresdatei herunterladen und auswählen. ")
+            }
+            Button {
+                visible: idHeadlineYearWarning.visible
+                anchors.horizontalCenter: parent.horizontalCenter
+                enabled: !page.dmBusy
+                text: qsTr("Jahrgang %1 laden").arg(nowIsTimeYear)
+                onClicked: page.loadYear(nowIsTimeYear)
             }
             Item {
                 visible: (selectedFile !== "none") && (parsedTimeYear !== nowIsTimeYear)
@@ -364,7 +396,7 @@ Page {
                     onPressAndHold: {
                         idDelayTimer.stop()
                         idDelayTimer.start()
-                        Clipboard.text = parent.text + "\n" + losungsvers
+                        Clipboard.text = idLosungText.text + "\n" + losungsvers
                         clipboardLosung = true
                         clipboardLehrtext = false
                     }
@@ -423,7 +455,7 @@ Page {
                     onPressAndHold: {
                         idDelayTimer.stop()
                         idDelayTimer.start()
-                        Clipboard.text = parent.text + "\n" + lehrtextvers
+                        Clipboard.text = idLehrtextText.text + "\n" + lehrtextvers
                         clipboardLosung = false
                         clipboardLehrtext = true
                     }
@@ -460,6 +492,10 @@ Page {
         nowIsTime = nowIsDate.toLocaleDateString(Qt.locale("de_DE"), "dd. MMMM yyyy")
         nowIsTimeWeekday = nowIsDate.toLocaleDateString(Qt.locale("de_DE"), "dddd")
         nowIsTimeYear = parseInt(nowIsDate.toLocaleDateString(Qt.locale("de_DE"), "yyyy"))
+        isToday = nowIsDate.toDateString() === new Date().toDateString()
+        var yearFile = storageItem.get("file_" + nowIsTimeYear, "")
+        if (yearFile !== "" && yearFile !== selectedFile)
+            selectedFile = yearFile
         var startDate = new Date(nowIsDate.getFullYear(), 0, 0)
         var diff = (nowIsDate - startDate) + ((startDate.getTimezoneOffset() - nowIsDate.getTimezoneOffset()) * 60 * 1000)
         var oneDay = 1000 * 60 * 60 * 24

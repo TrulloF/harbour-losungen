@@ -2,6 +2,53 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="de">
 <context>
+    <name>DownloadManager</name>
+    <message>
+        <source>Temporäre Datei konnte nicht erstellt werden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Herunterladen...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fehler: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Entpacken...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Entpacken fehlgeschlagen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ZIP-Datei konnte nicht geöffnet werden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keine XML-Datei gefunden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keine XML-Datei nach dem Entpacken gefunden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gespeichert: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Jahresdatei %1 noch nicht verfügbar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>FirstPage</name>
     <message>
         <source>XML Datei wählen</source>
@@ -48,10 +95,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Bitte die passende Jahresdatei herunterladen und auswählen. </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>LOSUNG</source>
         <translation type="unfinished"></translation>
     </message>
@@ -61,6 +104,10 @@
     </message>
     <message>
         <source>LEHRTEXT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heute</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -100,53 +147,6 @@
     </message>
     <message>
         <source>tp.labs@protonmail.com</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>DownloadManager</name>
-    <message>
-        <source>Temporäre Datei konnte nicht erstellt werden.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Herunterladen...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Abgebrochen.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Fehler: </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Entpacken...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Entpacken fehlgeschlagen.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>ZIP-Datei konnte nicht geöffnet werden.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Keine XML-Datei gefunden.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Keine XML-Datei nach dem Entpacken gefunden.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Gespeichert: </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Jahresdatei %1 noch nicht verfügbar.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

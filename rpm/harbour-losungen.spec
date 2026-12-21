@@ -1,6 +1,6 @@
 Name:       harbour-losungen
 Summary:    Daily Losungen (Herrnhuter) Bible devotional reader
-Version:    1.0.2
+Version:    1.0.4
 Release:    1
 Group:      Qt/Qt
 License:    GPLv3
