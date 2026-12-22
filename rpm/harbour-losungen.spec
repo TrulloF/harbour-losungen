@@ -1,6 +1,6 @@
 Name:       harbour-losungen
 Summary:    Daily Losungen (Herrnhuter) Bible devotional reader
-Version:    1.0.4
+Version:    1.0.5
 Release:    1
 Group:      Qt/Qt
 License:    GPLv3
@@ -40,7 +40,7 @@ install -m 644 -p %{src_root}/qml/%{name}.qml %{buildroot}%{_datadir}/%{name}/qm
 install -m 644 -p %{src_root}/qml/cover/CoverPage.qml %{buildroot}%{_datadir}/%{name}/qml/cover/
 install -m 644 -p %{src_root}/qml/cover/%{name}.svg %{buildroot}%{_datadir}/%{name}/qml/cover/
 install -m 644 -p %{src_root}/qml/pages/FirstPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
-install -m 644 -p %{src_root}/qml/pages/SecondPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
+install -m 644 -p %{src_root}/qml/pages/AboutPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
 
 # Translations
 mkdir -p %{buildroot}%{_datadir}/%{name}/translations
@@ -61,6 +61,26 @@ for size in 86x86 108x108 128x128 172x172; do
         %{buildroot}%{_datadir}/icons/hicolor/${size}/apps/
 done
 
+
+%post
+# One-time move of the app's folders from io.github.trullof/Losungen to io.github.trullof/harbour-losungen
+# (our common layout, github/CLAUDE.md "Folders"): the sandbox only shows the
+# app its own folders, so the app cannot reach the old ones itself.
+for home in /home/*; do
+    for base in .local/share .config .cache; do
+        old="$home/$base/io.github.trullof/Losungen"
+        new="$home/$base/io.github.trullof/harbour-losungen"
+        if [ -d "$old" ] && [ ! -e "$new" ]; then
+            if [ ! -d "${new%/*}" ]; then
+                mkdir -p "${new%/*}"
+                chown "$(stat -c %u:%g "$home/$base")" "${new%/*}" || :
+                chmod 700 "${new%/*}" || :
+            fi
+            mv "$old" "$new" || :
+            rmdir "${old%/*}" 2>/dev/null || :
+        fi
+    done
+done
 
 %files
 %defattr(-,root,root,-)

@@ -2,6 +2,30 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="de">
 <context>
+    <name>AboutPage</name>
+    <message>
+        <source>Über Losungen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zeigt die Losungen und Lehrtexte der Herrnhuter Brüdergemeine. Losungen sind ermutigende und ermahnende Verse aus dem Alten Testament, die jährlich ausgelost und um einen passenden Lehrtext aus dem Neuen Testament ergänzt werden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Die Texte stehen in einer Jahresdatei, die die App kostenlos von www.losungen.de/download lädt.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copyright der Losungen: Evangelische Brüder-Unität – Herrnhuter Brüdergemeine (www.herrnhuter.de, www.losungen.de).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lizenz: GPLv3
+Ursprünglich von Tobias Planitzer (2021).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>DownloadManager</name>
     <message>
         <source>Temporäre Datei konnte nicht erstellt werden.</source>
@@ -63,10 +87,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Info</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Losungsdatei</source>
         <translation type="unfinished"></translation>
     </message>
@@ -110,43 +130,8 @@
         <source>Heute</source>
         <translation type="unfinished"></translation>
     </message>
-</context>
-<context>
-    <name>SecondPage</name>
     <message>
-        <source>Losungen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Losungen sind ermutigende und ermahnende Verse aus dem Alten Testament der Bibel. </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Sie werden jährlich von der Brüdergemeine Herrnhut ausgelost und mit passenden Versen aus dem Neuen Testament ergänzt, dem sogenannten Lehrtext. </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Diese inoffizielle App liest die Texte aus einer XML-Datei ein, welche unter </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>kostenfrei herunter geladen werden kann und jährlich aktualisiert wird. </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Obwohl Gottes Wort keinerlei Genehmigung bedarf, verbleibt das Copyright der Losungen bei: </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Diese App hingegen steht unter der freien GPL v3 Lizenz. Für Rückfragen, Dank oder Vorschläge kannst Du dich an folgende Adresse wenden: </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Copyright © 2021 Tobias Planitzer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>tp.labs@protonmail.com</source>
+        <source>Über Losungen</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

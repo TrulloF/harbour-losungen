@@ -2,6 +2,12 @@ TARGET = harbour-losungen
 
 CONFIG += sailfishapp
 
+# The version lives only in the spec (Version:). qmake runs in the build
+# engine, so it can read the spec from the source tree (shown on the About page).
+APP_VERSION = $$system("grep -m1 '^Version:' $$_PRO_FILE_PWD_/rpm/harbour-losungen.spec | tr -s ' ' | cut -d' ' -f2 | tr -cd '[:alnum:].'")
+isEmpty(APP_VERSION): error("Could not read Version: from rpm/harbour-losungen.spec")
+DEFINES += APP_VERSION=\\\"$$APP_VERSION\\\"
+
 QT += network gui-private
 
 QMAKE_LFLAGS += -rdynamic
@@ -17,7 +23,7 @@ DISTFILES += qml/harbour-losungen.qml \
     qml/cover/CoverPage.qml \
     qml/cover/harbour-losungen.svg \
     qml/pages/FirstPage.qml \
-    qml/pages/SecondPage.qml \
+    qml/pages/AboutPage.qml \
     rpm/harbour-losungen.changes.in \
     rpm/harbour-losungen.spec \
     rpm/harbour-losungen.yaml \

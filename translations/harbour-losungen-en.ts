@@ -2,6 +2,31 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en">
 <context>
+    <name>AboutPage</name>
+    <message>
+        <source>Über Losungen</source>
+        <translation>About Losungen</translation>
+    </message>
+    <message>
+        <source>Zeigt die Losungen und Lehrtexte der Herrnhuter Brüdergemeine. Losungen sind ermutigende und ermahnende Verse aus dem Alten Testament, die jährlich ausgelost und um einen passenden Lehrtext aus dem Neuen Testament ergänzt werden.</source>
+        <translation>Shows the Losungen (daily watchwords) and doctrinal texts of the Moravian Church. The Losungen are encouraging and admonishing verses from the Old Testament, drawn by lot every year and paired with a fitting text from the New Testament.</translation>
+    </message>
+    <message>
+        <source>Die Texte stehen in einer Jahresdatei, die die App kostenlos von www.losungen.de/download lädt.</source>
+        <translation>The texts come from a yearly file that the app downloads free of charge from www.losungen.de/download.</translation>
+    </message>
+    <message>
+        <source>Copyright der Losungen: Evangelische Brüder-Unität – Herrnhuter Brüdergemeine (www.herrnhuter.de, www.losungen.de).</source>
+        <translation>Copyright of the Losungen: Evangelische Brüder-Unität – Herrnhuter Brüdergemeine (www.herrnhuter.de, www.losungen.de).</translation>
+    </message>
+    <message>
+        <source>Lizenz: GPLv3
+Ursprünglich von Tobias Planitzer (2021).</source>
+        <translation>License: GPLv3
+Originally by Tobias Planitzer (2021).</translation>
+    </message>
+</context>
+<context>
     <name>DownloadManager</name>
     <message>
         <source>Temporäre Datei konnte nicht erstellt werden.</source>
@@ -63,10 +88,6 @@
         <translation>Pull down to select an XML file.</translation>
     </message>
     <message>
-        <source>Info</source>
-        <translation>Info</translation>
-    </message>
-    <message>
         <source>Losungsdatei</source>
         <translation>Losungen File</translation>
     </message>
@@ -110,44 +131,9 @@
         <source>Heute</source>
         <translation>Today</translation>
     </message>
-</context>
-<context>
-    <name>SecondPage</name>
     <message>
-        <source>Losungen</source>
-        <translation>Losungen</translation>
-    </message>
-    <message>
-        <source>Losungen sind ermutigende und ermahnende Verse aus dem Alten Testament der Bibel. </source>
-        <translation>Losungen are encouraging and admonishing verses from the Old Testament of the Bible. </translation>
-    </message>
-    <message>
-        <source>Sie werden jährlich von der Brüdergemeine Herrnhut ausgelost und mit passenden Versen aus dem Neuen Testament ergänzt, dem sogenannten Lehrtext. </source>
-        <translation>Each year they are drawn by lot by the Herrnhut Brethren and paired with matching verses from the New Testament, called Lehrtext. </translation>
-    </message>
-    <message>
-        <source>Diese inoffizielle App liest die Texte aus einer XML-Datei ein, welche unter </source>
-        <translation>This unofficial app reads the texts from an XML file available at </translation>
-    </message>
-    <message>
-        <source>kostenfrei herunter geladen werden kann und jährlich aktualisiert wird. </source>
-        <translation>free of charge and updated annually. </translation>
-    </message>
-    <message>
-        <source>Obwohl Gottes Wort keinerlei Genehmigung bedarf, verbleibt das Copyright der Losungen bei: </source>
-        <translation>While God&apos;s Word needs no permission, the copyright of the Losungen remains with: </translation>
-    </message>
-    <message>
-        <source>Diese App hingegen steht unter der freien GPL v3 Lizenz. Für Rückfragen, Dank oder Vorschläge kannst Du dich an folgende Adresse wenden: </source>
-        <translation>This app is released under the free GPL v3 licence. For questions, feedback or suggestions contact: </translation>
-    </message>
-    <message>
-        <source>Copyright © 2021 Tobias Planitzer</source>
-        <translation>Copyright © 2021 Tobias Planitzer</translation>
-    </message>
-    <message>
-        <source>tp.labs@protonmail.com</source>
-        <translation>tp.labs@protonmail.com</translation>
+        <source>Über Losungen</source>
+        <translation>About Losungen</translation>
     </message>
 </context>
 </TS>
