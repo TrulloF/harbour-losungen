@@ -17,3 +17,7 @@ usr-share/
 
 # Claude Code
 .claude/
+
+# sfdk build state
+.sfdk/spec
+.sfdk/target
