@@ -17,4 +17,4 @@ X-Desktop-File-Install-Version=0.26
 [X-Sailjail]
 OrganizationName=io.github.trullof
 ApplicationName=harbour-losungen
-Permissions=PublicDir;UserDirs;RemovableMedia;Internet
+Permissions=PublicDir;UserDirs;RemovableMedia;Internet;Sharing

@@ -1,6 +1,6 @@
 Name:       harbour-losungen
 Summary:    Daily Losungen (Herrnhuter) Bible devotional reader
-Version:    1.0.6
+Version:    1.0.7
 Release:    1
 Group:      Qt/Qt
 License:    GPLv3
@@ -8,6 +8,7 @@ URL:        https://github.com/TrulloF/harbour-losungen
 
 Requires:   sailfishsilica-qt5 >= 0.10.9
 Requires:   qt5-qtdeclarative-import-xmllistmodel
+Requires:   sailfishshare-components
 
 BuildRequires:  desktop-file-utils
 
@@ -41,6 +42,8 @@ install -m 644 -p %{src_root}/qml/cover/CoverPage.qml %{buildroot}%{_datadir}/%{
 install -m 644 -p %{src_root}/qml/cover/%{name}.svg %{buildroot}%{_datadir}/%{name}/qml/cover/
 install -m 644 -p %{src_root}/qml/pages/FirstPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
 install -m 644 -p %{src_root}/qml/pages/AboutPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
+install -m 644 -p %{src_root}/qml/pages/SettingsPage.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
+install -m 644 -p %{src_root}/qml/pages/VerseItem.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
 
 # Translations
 mkdir -p %{buildroot}%{_datadir}/%{name}/translations

@@ -24,6 +24,8 @@ DISTFILES += qml/harbour-losungen.qml \
     qml/cover/harbour-losungen.svg \
     qml/pages/FirstPage.qml \
     qml/pages/AboutPage.qml \
+    qml/pages/SettingsPage.qml \
+    qml/pages/VerseItem.qml \
     rpm/harbour-losungen.changes.in \
     rpm/harbour-losungen.spec \
     rpm/harbour-losungen.yaml \

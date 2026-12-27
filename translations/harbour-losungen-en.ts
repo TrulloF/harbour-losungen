@@ -84,14 +84,6 @@ Originally by Tobias Planitzer (2021).</translation>
         <translation>Set Losungen File</translation>
     </message>
     <message>
-        <source>Ziehe die Seite herunter, um eine XML Datei auszuwählen.</source>
-        <translation>Pull down to select an XML file.</translation>
-    </message>
-    <message>
-        <source>Losungsdatei</source>
-        <translation>Losungen File</translation>
-    </message>
-    <message>
         <source>Jahrgang %1 laden</source>
         <translation>Download year %1</translation>
     </message>
@@ -120,10 +112,6 @@ Originally by Tobias Planitzer (2021).</translation>
         <translation>LOSUNG</translation>
     </message>
     <message>
-        <source> - in Zwischenablage kopiert</source>
-        <translation> - copied to clipboard</translation>
-    </message>
-    <message>
         <source>LEHRTEXT</source>
         <translation>LEHRTEXT</translation>
     </message>
@@ -134,6 +122,60 @@ Originally by Tobias Planitzer (2021).</translation>
     <message>
         <source>Über Losungen</source>
         <translation>About Losungen</translation>
+    </message>
+    <message>
+        <source>In Zwischenablage kopiert</source>
+        <translation>Copied to clipboard</translation>
+    </message>
+    <message>
+        <source>Text teilen</source>
+        <translation>Share text</translation>
+    </message>
+    <message>
+        <source>Einstellungen</source>
+        <translation>Settings</translation>
+    </message>
+    <message>
+        <source>Lade den Jahrgang oder wähle in den Einstellungen eine XML-Datei.</source>
+        <translation>Download the year, or select an XML file in the settings.</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsPage</name>
+    <message>
+        <source>Einstellungen</source>
+        <translation>Settings</translation>
+    </message>
+    <message>
+        <source>Schriftgröße</source>
+        <translation>Text size</translation>
+    </message>
+    <message>
+        <source>Tipp: Im Text lässt sich die Größe auch mit zwei Fingern ändern.</source>
+        <translation>Tip: Two fingers on the text change its size, too.</translation>
+    </message>
+    <message>
+        <source>Losungsdatei</source>
+        <translation>Losungen File</translation>
+    </message>
+    <message>
+        <source>Datei</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>Auswählen</source>
+        <translation>Select</translation>
+    </message>
+</context>
+<context>
+    <name>VerseItem</name>
+    <message>
+        <source>Kopieren</source>
+        <translation>Copy</translation>
+    </message>
+    <message>
+        <source>Teilen</source>
+        <translation>Share</translation>
     </message>
 </context>
 </TS>

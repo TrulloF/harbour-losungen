@@ -83,14 +83,6 @@ Ursprünglich von Tobias Planitzer (2021).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Ziehe die Seite herunter, um eine XML Datei auszuwählen.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Losungsdatei</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Jahrgang %1 laden</source>
         <translation type="unfinished"></translation>
     </message>
@@ -119,10 +111,6 @@ Ursprünglich von Tobias Planitzer (2021).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source> - in Zwischenablage kopiert</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>LEHRTEXT</source>
         <translation type="unfinished"></translation>
     </message>
@@ -132,6 +120,60 @@ Ursprünglich von Tobias Planitzer (2021).</source>
     </message>
     <message>
         <source>Über Losungen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In Zwischenablage kopiert</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text teilen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Einstellungen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lade den Jahrgang oder wähle in den Einstellungen eine XML-Datei.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SettingsPage</name>
+    <message>
+        <source>Einstellungen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Schriftgröße</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tipp: Im Text lässt sich die Größe auch mit zwei Fingern ändern.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Losungsdatei</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Datei</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auswählen</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>VerseItem</name>
+    <message>
+        <source>Kopieren</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Teilen</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
