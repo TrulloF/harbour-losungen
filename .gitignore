@@ -21,3 +21,4 @@ usr-share/
 # sfdk build state
 .sfdk/spec
 .sfdk/target
+CLAUDE.md
